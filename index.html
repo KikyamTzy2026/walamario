@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALAW MARIO ONLINE</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="screen-menu" class="screen active">
+  <div class="menu-box">
+    <h1 class="game-title">ALAW<br/>MARIO ONLINE</h1>
+    <p class="game-sub">UP TO 5 PLAYERS · RACE TO THE FLAG</p>
+    <div class="menu-buttons">
+      <button id="btn-play" class="menu-btn">PLAY</button>
+      <button id="btn-create-room" class="menu-btn">CREATE ROOM</button>
+      <button id="btn-join-room" class="menu-btn">JOIN ROOM</button>
+      <button id="btn-customize" class="menu-btn">CUSTOMIZE</button>
+    </div>
+    <div class="menu-name-row">
+      <label for="input-username">NAME</label>
+      <input id="input-username" maxlength="12" placeholder="MARIO" />
+    </div>
+    <div id="menu-status" class="menu-status"></div>
+  </div>
+</div>
+
+<div id="screen-join" class="screen">
+  <div class="menu-box">
+    <h2>JOIN ROOM</h2>
+    <input id="input-room-code" maxlength="6" placeholder="ROOM CODE" class="code-input" />
+    <div class="menu-buttons">
+      <button id="btn-join-confirm" class="menu-btn">JOIN</button>
+      <button id="btn-join-back" class="menu-btn secondary">BACK</button>
+    </div>
+    <div id="join-status" class="menu-status"></div>
+  </div>
+</div>
+
+<div id="screen-customize" class="screen">
+  <div class="menu-box">
+    <h2>CUSTOMIZE</h2>
+    <label for="cust-name">NAME</label>
+    <input id="cust-name" maxlength="12" placeholder="MARIO" />
+    <label>OUTFIT COLOR</label>
+    <div id="color-grid" class="color-grid"></div>
+    <button id="btn-customize-save" class="menu-btn">SAVE</button>
+  </div>
+</div>
+
+<div id="screen-lobby" class="screen">
+  <div class="lobby-box">
+    <div class="lobby-header">
+      <div>ROOM: <span id="lobby-room-code">-----</span></div>
+      <div>PLAYERS: <span id="lobby-count">0</span>/5</div>
+      <div>STATUS: <span id="lobby-status-text">WAITING</span></div>
+    </div>
+    <ul id="lobby-player-list" class="lobby-list"></ul>
+    <div class="lobby-actions">
+      <button id="btn-ready" class="menu-btn">READY</button>
+      <button id="btn-host-start" class="menu-btn" style="display:none">START RACE</button>
+      <button id="btn-lobby-leave" class="menu-btn secondary">LEAVE</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud-top">
+    <div class="hud-coins">🪙 <span id="hud-coins">0</span></div>
+    <div class="hud-title">ALAW MARIO</div>
+    <div id="hud-timer">2:00</div>
+  </div>
+  <div id="hud-rank"></div>
+  <div id="hud-killfeed"></div>
+  <div id="controls-hint">← → MOVE · Z / SPACE JUMP · REACH THE FLAG!</div>
+</div>
+
+<div id="screen-result" class="screen">
+  <div class="menu-box">
+    <h1 id="result-title">FINISH!</h1>
+    <div id="result-podium" class="result-podium"></div>
+    <div class="result-stats">
+      <div>YOUR COINS: <span id="result-coins">0</span></div>
+      <div>YOUR TIME: <span id="result-time">—</span></div>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-play-again" class="menu-btn">PLAY AGAIN</button>
+      <button id="btn-return-lobby" class="menu-btn secondary">LOBBY</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
